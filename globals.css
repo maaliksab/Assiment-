@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   SMART STUDENT HUB — design tokens
+   Surface: cool catalogue stock. Ink: navy. Accent: teal, used sparingly.
+------------------------------------------------------------------ */
+:root {
+  --c-surface: #f5f8fc;
+  --c-card: #ffffff;
+  --c-ink: #182230;
+  --c-muted: #667085;
+  --c-line: #e7edf5;
+  --c-navy: #123b68;
+  --c-blue: #2878c8;
+  --c-teal: #20b8a5;
+  --c-field: #f0f4fa;
+  --c-navyfield: #123b68;
+  --c-onnavy: #ffffff;
+  --c-onnavy-muted: #a9c2de;
+  /* Ink variants: the brand hues darkened so small text clears 4.5:1 on paper */
+  --c-tealink: #0a7a6c;
+  --c-blueink: #1d5fa6;
+  --shadow-1: 0 1px 2px rgba(18, 59, 104, 0.04), 0 8px 24px rgba(18, 59, 104, 0.06);
+  --shadow-2: 0 2px 4px rgba(18, 59, 104, 0.05), 0 26px 52px rgba(18, 59, 104, 0.12);
+}
+
+[data-theme="dark"] {
+  --c-surface: #0e1726;
+  --c-card: #121f33;
+  --c-ink: #e8eef7;
+  --c-muted: #94a6bf;
+  --c-line: #1e2c44;
+  --c-navy: #dce9f8;
+  --c-blue: #6fb0ee;
+  --c-teal: #3fd3be;
+  --c-field: #16233a;
+  --c-navyfield: #0a111e;
+  --c-onnavy: #eef4fc;
+  --c-onnavy-muted: #8fa6c2;
+  --c-tealink: #5ee0cd;
+  --c-blueink: #6fb0ee;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.4), 0 26px 52px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-navy: var(--c-navy);
+  --color-blue: var(--c-blue);
+  --color-teal: var(--c-teal);
+  --color-tealink: var(--c-tealink);
+  --color-blueink: var(--c-blueink);
+  --color-field: var(--c-field);
+  --color-navyfield: var(--c-navyfield);
+  --color-onnavy: var(--c-onnavy);
+  --color-onnavymuted: var(--c-onnavy-muted);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--c-surface);
+    color: var(--c-ink);
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--c-teal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-tealink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* Tracked uppercase micro-label — the catalogue voice */
+  .u-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .u-numeral {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .u-serif {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+
+  .u-shell {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .u-shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .u-card {
+    background-color: var(--c-card);
+    border: 1px solid var(--c-line);
+    box-shadow: var(--shadow-1);
+  }
+
+  .u-lift {
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s ease;
+  }
+
+  .u-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2);
+    border-color: color-mix(in srgb, var(--c-teal) 45%, var(--c-line));
+  }
+
+  /* Hairline that draws itself across on hover */
+  .u-rule-fill {
+    position: relative;
+  }
+
+  .u-rule-fill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 0;
+    background: var(--c-teal);
+    transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .u-rule-fill:hover::after,
+  .u-rule-fill:focus-within::after {
+    width: 100%;
+  }
+
+  .u-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+  }
+
+  .u-plate-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .u-underline {
+    background-image: linear-gradient(var(--c-teal), var(--c-teal));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .u-underline:hover,
+  .u-underline:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* Hide scrollbar on the horizontal category strips */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
